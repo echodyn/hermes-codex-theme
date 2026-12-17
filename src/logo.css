@@ -1,0 +1,26 @@
+/* Keep the original toggle button, hit area, accessible label and focus ring. */
+:root[data-shell="portal"] [data-slot="global-nav-badge"] {
+  color: var(--theme-primary);
+  background-color: transparent;
+}
+
+:root[data-shell="portal"] button[data-slot="global-nav-badge"]:hover {
+  background-color: var(--cw-hover);
+}
+
+:root[data-shell="portal"] button[data-slot="global-nav-badge"]:active {
+  background-color: var(--cw-selection);
+}
+
+:root[data-shell="portal"] [data-slot="global-nav-badge"] .portal-nav-wing-glyph {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  /* Hermes sets the original wing mask inline and uses luminance. */
+  mask-image: var(--cw-logo) !important;
+  mask-mode: alpha;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}

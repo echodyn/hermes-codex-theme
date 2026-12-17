@@ -1,0 +1,48 @@
+name: codex-workspace
+label: Codex Workspace
+description: "Quiet neutrals, a centered conversation and a rounded composer. Unofficial Codex-inspired theme."
+
+# Native DesktopTheme palettes. The build fills in matching text and border
+# colors for secondary surfaces, unless you explicitly override them here.
+colors:
+  background: "#FFFFFF"
+  foreground: "#1A1C1F"
+  sidebarBackground: "#F9F9F9"
+  userBubble: "#F2F2F2"
+  card: "#FFFFFF"
+  popover: "#FFFFFF"
+  muted: "#F7F7F8"
+  mutedForeground: "#606468"
+  primary: "#181818"
+  primaryForeground: "#FFFFFF"
+  secondary: "#F1F1F2"
+  accent: "#EAEAEC"
+  border: "#E8E8E8"
+  input: "#D9D9DC"
+  ring: "#2261BE"
+  destructive: "#B42327"
+  destructiveForeground: "#FFFFFF"
+
+darkColors:
+  background: "#181818"
+  foreground: "#DFDFDF"
+  sidebarBackground: "#101010"
+  userBubble: "#2B2B2B"
+  card: "#212121"
+  popover: "#252525"
+  muted: "#222223"
+  mutedForeground: "#A1A1AA"
+  primary: "#F5F5F5"
+  primaryForeground: "#181818"
+  secondary: "#2B2B2C"
+  accent: "#303031"
+  border: "#303030"
+  input: "#414143"
+  ring: "#8AB9FF"
+  destructive: "#FF9095"
+  destructiveForeground: "#181818"
+
+typography:
+  fontSans: '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji"'
+  fontMono: 'ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
+  lineHeight: "1.6"

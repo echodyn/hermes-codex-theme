@@ -1,0 +1,271 @@
+/* The build scopes every :root to Codex Workspace. The renderer sets .dark
+   from the active palette, including an explicit Light/Dark preference. */
+:root {
+  --ui-bg-chrome: var(--theme-background-seed);
+  --ui-bg-sidebar: var(--theme-sidebar-seed);
+  --ui-bg-editor: var(--theme-card-seed);
+  --ui-bg-elevated: var(--theme-elevated-seed);
+  --ui-bg-input: var(--theme-card-seed);
+  --ui-text-primary: var(--theme-foreground);
+  --ui-text-secondary: var(--cw-muted-ink);
+  --ui-text-tertiary: var(--cw-muted-ink);
+  --conversation-scaffold-text: var(--cw-muted-ink);
+  --conversation-scaffold-meta: var(--cw-muted-ink);
+  --cw-reply-leading: calc(var(--dt-line-height, 1.6) + 0.1);
+  --ui-chat-bubble-background: var(--theme-bubble-seed);
+  --ui-inline-code-background: var(--theme-secondary);
+  --ui-inline-code-foreground: var(--theme-foreground);
+  --ui-stroke-secondary: var(--dt-border);
+  --cw-composer-shadow: 0 1px 3px #00000009, 0 4px 16px #00000006;
+  --cw-selection: color-mix(in srgb, var(--theme-foreground) 7%, transparent);
+  --cw-hover: color-mix(in srgb, var(--theme-foreground) 4%, transparent);
+  --ui-diff-add-background: #eaf6ee;
+  --ui-diff-add-foreground: #17623c;
+  --ui-diff-add-border: #78b58c;
+  --ui-diff-remove-background: #fceeed;
+  --ui-diff-remove-foreground: #9a302d;
+  --ui-diff-remove-border: #df908e;
+}
+
+:root.dark {
+  --cw-composer-shadow: 0 2px 10px #00000026;
+  --ui-diff-add-background: #162e23;
+  --ui-diff-add-foreground: #99dbac;
+  --ui-diff-add-border: #498361;
+  --ui-diff-remove-background: #382122;
+  --ui-diff-remove-foreground: #ffaba5;
+  --ui-diff-remove-border: #a05b59;
+}
+
+/* Portal composes the stage, navigation rail and popovers from its own
+   variables. Leave semantic danger, warning and online colors intact. */
+:root[data-shell="portal"][data-custom-skin] {
+  --portal-font-body: var(--dt-font-sans);
+  --portal-font-display: var(--dt-font-sans);
+  --portal-weight-display: 550;
+  --portal-weight-regular: 400;
+  --portal-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --portal-sidebar-meta-font: var(--dt-font-sans);
+  --portal-sidebar-label-font: var(--dt-font-sans);
+  --portal-sidebar-wordmark-size: 1.375rem;
+  --portal-sidebar-wordmark-tracking: -0.025em;
+  --portal-nav-fill-hover: var(--cw-hover);
+  --portal-nav-fill-selected: var(--cw-selection);
+  --portal-skin-window: var(--theme-sidebar-seed);
+  --portal-sidebar-background: var(--theme-sidebar-seed);
+  --portal-surface-stage: var(--theme-background-seed);
+  --portal-surface-card: var(--dt-muted);
+  --portal-surface-brand: var(--theme-primary);
+  --portal-text-on-brand: var(--dt-primary-foreground);
+  --portal-surface-brand-hover: color-mix(in srgb, var(--theme-primary) 86%, var(--theme-background-seed));
+  --portal-surface-brand-selected: var(--theme-accent-soft);
+  --portal-text-brand: var(--theme-primary);
+  --portal-text-primary: var(--theme-foreground);
+  --portal-text-secondary: var(--cw-muted-ink);
+  --portal-text-tertiary: var(--cw-muted-ink);
+  --portal-text-quaternary: var(--cw-muted-ink);
+  --portal-stroke-hairline: var(--dt-border);
+  --portal-stroke-divider: var(--dt-border);
+  --portal-stroke-edge: var(--dt-border);
+  --portal-stroke-control: var(--dt-input);
+  --portal-radius-chip: 5px;
+  --portal-radius-control: 8px;
+  --portal-radius-card: 12px;
+  --portal-radius-surface: 10px;
+  --portal-radius-floating: 12px;
+  --portal-radius-settings-card: 12px;
+  --portal-radius-composer: 22px;
+  --portal-radius-composer-control: 50%;
+  --portal-composer-fill: var(--theme-card-seed);
+  --portal-composer-cta-fill: var(--theme-primary);
+  --portal-composer-cta-ink: var(--dt-primary-foreground);
+  --portal-shadow-composer: var(--cw-composer-shadow);
+  --portal-sidebar-row-radius: 10px;
+  --portal-sidebar-chat-radius: 10px;
+  --portal-sidebar-row-selected: var(--cw-selection);
+  --portal-sidebar-row-hover-rule: var(--cw-hover);
+  --portal-sidebar-row-weight: 450;
+  --portal-sidebar-agent-texture-opacity: 0;
+  --portal-sidebar-agent-fill: var(--cw-hover);
+  --portal-sidebar-agent-fill-open: var(--cw-selection);
+  --portal-sidebar-agent-rule: transparent;
+  --portal-sidebar-agent-rule-open: var(--dt-border);
+  --portal-sidebar-count-fill: var(--cw-selection);
+}
+
+/* The built-in wordmark assumes a condensed face. Fit the full app name
+   with system fonts, without enlarging the navigation rail. */
+:root[data-shell="portal"] .portal-nav-brand {
+  font-size: 0.9375rem;
+  letter-spacing: -0.025em;
+}
+
+/* Respect explicit Wide/Full, touch targets, density and text scale. */
+:root[data-shell="portal"]:not([data-portal-reading-width="wide"], [data-portal-reading-width="full"]) {
+  --portal-column-conversation: 48rem;
+}
+
+@media (pointer: fine) and (min-width: 800px) {
+  :root[data-shell="portal"]:not([data-portal-density="compact"]) {
+    --portal-sidebar-chat-row: 2.125rem;
+    --portal-sidebar-chat-fill-gap: 0.125rem;
+  }
+}
+
+:root:not([data-shell="portal"]) {
+  --composer-width: 48rem;
+}
+
+/* Use the same rhythm between separate steps, inside a run of tools, and
+   below the elapsed-time toggle. Let the renderer measure each open row. */
+:root [data-chat-surface] [data-slot="aui_thread-content"] {
+  --scaffold-block-gap: 0.75rem;
+  --tool-row-gap: var(--scaffold-block-gap);
+  --turn-block-gap: 1.5rem;
+  --paragraph-gap: 1rem;
+}
+
+:root[data-portal-density="compact"] [data-chat-surface] [data-slot="aui_thread-content"] {
+  --scaffold-block-gap: 0.5rem;
+  --turn-block-gap: 1.25rem;
+  --paragraph-gap: 0.75rem;
+}
+
+:root [data-chat-surface] [data-slot="aui_assistant-message-content"] {
+  color: var(--theme-foreground);
+  background: transparent;
+  line-height: var(--dt-line-height, 1.6);
+}
+
+:root [data-chat-surface] [data-slot="aui_assistant-message-content"] > .aui-md {
+  --dt-line-height: var(--cw-reply-leading);
+  line-height: var(--dt-line-height);
+}
+
+:root [data-chat-surface] .aui-md :where(p, li, blockquote) {
+  overflow-wrap: anywhere;
+}
+
+:root [data-chat-surface] [data-slot="aui_assistant-message-content"] > .aui-md :where(ul, ol) {
+  margin-block: 0.625rem;
+}
+
+:root [data-chat-surface] [data-slot="aui_assistant-message-content"] > .aui-md li + li {
+  margin-block-start: 0.375rem;
+}
+
+:root [data-chat-surface] .aui-md a[href] {
+  color: var(--dt-ring);
+  text-underline-offset: 0.16em;
+}
+
+:root [data-chat-surface] [data-slot="aui_user-message-root"] .composer-human-message {
+  --portal-conversation-fill: var(--theme-bubble-seed);
+  border-radius: 18px;
+  line-height: var(--dt-line-height, 1.6);
+}
+
+:root [data-chat-surface] [data-slot="aui_user-message-root"] .composer-human-message:not(:hover, :focus-within) {
+  border-color: transparent;
+}
+
+:root [data-chat-surface] [data-slot="aui_thread-content"] [data-slot="code-card"] {
+  background: var(--dt-muted);
+  border: 1px solid var(--dt-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+:root [data-chat-surface] :is([data-slot="code-card"], .aui-md, [data-slot="aui_user-message-root"]) :is(pre, code) {
+  font-family: var(--dt-font-mono);
+}
+
+:root [data-chat-surface] [data-slot="code-card"] pre {
+  font-size: calc(var(--conversation-text-font-size) * 0.9);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+:root [data-chat-surface] .aui-md :not(pre) > code {
+  border-radius: 5px;
+  background: var(--theme-secondary);
+  color: var(--theme-foreground);
+}
+
+/* Hermes fades the whole row, including expanded details. Use the secondary
+   text color directly so status indicators and file contents stay legible. */
+:root [data-chat-surface] :is(
+  [data-slot="aui_turn-work-summary"],
+  [data-slot="aui_thinking-disclosure"],
+  [data-tool-steps] > [data-tool-row]:not([data-file-edit])
+)[data-conversation-scaffold] {
+  opacity: 1;
+}
+
+/* The toggle, snippet and chevron share this line box. Keep it local to
+   the disclosure header, outside the tool output, diff and live ticker. */
+:root [data-chat-surface] :is(
+  [data-slot="aui_turn-work-summary"],
+  [data-slot="aui_thinking-disclosure"],
+  [data-tool-steps] > [data-tool-row]:not([data-file-edit])
+) [data-slot="disclosure-row"] {
+  --conversation-tool-font-size: var(--conversation-text-font-size);
+  --conversation-line-height: calc(1.375rem * var(--chat-text-scale, 1));
+  font-size: var(--conversation-tool-font-size);
+}
+
+:root [data-chat-surface] [data-slot="aui_turn-work-summary"] {
+  --conversation-scaffold-text: var(--theme-foreground);
+}
+
+:root [data-chat-surface] [data-slot="disclosure-row"]:is(:hover, :focus-within) {
+  --conversation-scaffold-text: var(--theme-foreground);
+}
+
+:root [data-chat-surface] [data-slot="aui_thinking-snippet"] {
+  margin-inline-start: 0.125rem;
+}
+
+:root [data-chat-surface] [data-tool-steps] [data-slot="tool-glyph"] {
+  margin-inline-end: 0.125rem;
+}
+
+:root [data-chat-surface] [data-tool-steps] [data-slot="tool-glyph"] > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+:root [data-chat-surface] [data-slot="aui_thinking-body"] {
+  margin-block-start: 0.5rem;
+  font-size: var(--conversation-text-font-size);
+  line-height: var(--cw-reply-leading);
+}
+
+:root [data-chat-surface] [data-tool-steps] [data-tool-row] :is([data-slot="tool-meta"], [data-slot="tool-duration"]) {
+  font-size: var(--conversation-caption-font-size);
+}
+
+/* The native composer sets borders and shadows with !important. Keep the
+   input's keyboard outline and the joint corners of an open status drawer. */
+:root [data-chat-surface] [data-slot="composer-dock"] [data-slot="composer-surface"] {
+  box-shadow: var(--cw-composer-shadow) !important;
+}
+
+:root [data-chat-surface] [data-slot="composer-dock"] [data-slot="composer-surface"]:not(:focus-within) {
+  border-color: var(--dt-input) !important;
+}
+
+:root [data-chat-surface] [data-slot="composer-dock"] [data-slot="composer-surface"]:focus-within {
+  border-color: color-mix(in srgb, var(--theme-foreground) 30%, var(--dt-input)) !important;
+}
+
+:root [data-chat-surface] .portal-composer-edge {
+  background: var(--dt-input);
+  height: 1px;
+}
+
+:root:not([data-shell="portal"]) [data-slot="composer-dock"] [data-slot="composer-surface"] {
+  border-radius: 22px;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hermes-codex-theme",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/echodyn/hermes-codex-theme.git"
+  },
+  "type": "module",
+  "description": "Codex Workspace, a light and dark theme for Hermes Desktop and Webapp",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "postcss": "8.5.15",
+    "yaml": "2.9.0"
+  }
+}
