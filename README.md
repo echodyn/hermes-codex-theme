@@ -14,11 +14,19 @@ Codex Workspace is a Codex-inspired theme for Hermes Agent Desktop and Webapp. I
 
 ## Install
 
-1. Download the [default ZIP](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/codex-workspace.zip) or one sidebar variant below. Extract the `codex-workspace` folder into `~/.hermes/desktop-plugins/`. The final path should be `~/.hermes/desktop-plugins/codex-workspace/plugin.js`. You can also place the [single JavaScript file](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/plugin.js) there directly.
-2. Run `Reload desktop plugins` from the Desktop command palette or reopen Hermes. Choose **Codex Workspace** under **Settings → Appearance → Advanced → Theme** and set the color mode to **System**.
-3. For `hermes webapp`, install the plugin on the host running Webapp, refresh the page, and select the theme in the browser. If you use a custom `HERMES_HOME`, substitute that directory for `~/.hermes`.
+Use Hermes Agent 1.0.0 or later. Choose one installation method. If you already have a manual copy, move it out of `desktop-plugins` before installing through Hermes. All variants share the same theme ID.
 
-**To update**, replace `plugin.js` and reload. **To uninstall**, switch back to a built-in theme and move the `codex-workspace` folder out of `desktop-plugins`. The plugin registers a theme through `THEMES_AREA`. It makes no network requests and leaves the Hermes installation untouched.
+**Through Hermes** · Open **Hermes Market → Plugins** (also called **Capabilities → Plugins**). If **Codex Workspace** is available in the catalog, select the entry by **echodyn**. You can also choose **Install from Git** and paste `https://github.com/echodyn/hermes-codex-theme`. Review the Desktop plugin and install it. This installs the default theme with the original sidebar icon.
+
+**Manual install** · Download the [default ZIP](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/codex-workspace.zip) or one sidebar variant below. Extract the `codex-workspace` folder into `~/.hermes/desktop-plugins/`. The final path should be `~/.hermes/desktop-plugins/codex-workspace/plugin.js`. You can also place the [single JavaScript file](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/plugin.js) there directly. If you use a custom `HERMES_HOME`, substitute that directory for `~/.hermes`.
+
+**Select the theme** · Run `Reload desktop plugins` in the Desktop command palette or reopen Hermes. Choose **Codex Workspace** under **Settings → Appearance → Advanced → Theme** and set the color mode to **System**. For `hermes webapp`, install on the host running Webapp, refresh the page, and select the theme in the browser.
+
+Manage installations made through Hermes in the **Plugins** tab. For manual updates, replace `plugin.js` and reload. To uninstall, switch back to a built-in theme and remove the plugin through Hermes or move the manual folder out of `desktop-plugins`.
+
+## What the plugin does
+
+The only runtime action is registering a theme through the Desktop SDK's `THEMES_AREA`. Its scoped `customCSS` styles the conversation, tool rows, code and composer while the theme is selected. It never selects itself or changes your preferences. It has no Python backend, agent tools, hooks, network calls, telemetry, file or credential access, shell commands, background processes or self-updater.
 
 ## Conversations and tool calls
 
@@ -73,7 +81,7 @@ npm test
 | [src/plugin.js](src/plugin.js) | The Hermes SDK registration template. The build embeds both palettes and the stylesheet in a single ES module. |
 | [src/logo.css](src/logo.css) and [logos](logos/) | The build embeds each optional SVG as a CSS mask that follows the theme color. No separate image files are needed at runtime. |
 
-After editing, rebuild, run the tests, and copy the generated plugin to your Hermes directory. YAML is only used at build time. The [skin converter](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/skin.ts) in Hermes 1.0.0 assigns the same palette to both modes. This plugin registers separate palettes through [DesktopTheme](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/types.ts).
+The build writes the same default plugin to [desktop/plugin.js](desktop/plugin.js) for Hermes and [dist/codex-workspace/plugin.js](dist/codex-workspace/plugin.js) for manual installs. [plugin.yaml](plugin.yaml) describes the package. The theme palette in `src/theme.yaml` is only used at build time. The [skin converter](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/skin.ts) in Hermes 1.0.0 assigns the same palette to both modes. This plugin registers separate palettes through [DesktopTheme](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/types.ts).
 
 Start each CSS selector with `:root`. The build adds `[data-hermes-theme="codex-workspace"]` to scope the styles. Use `:root.dark` for dark mode. Prefer Hermes variables so users retain their font, zoom, and reading width preferences. The build fills in derived colors, checks palette brightness and a minimum 4.5:1 contrast for key text and background pairs, and rejects unscoped selectors, external resources, and invalid CSS.
 
@@ -87,7 +95,7 @@ After a Hermes upgrade, check selectors that depend on `data-slot` attributes or
 - Check Chinese text, long identifiers, inline code, horizontal scrolling in code blocks, tool disclosures, and diff colors. Verify that replies wrap and the composer remains usable in narrow windows.
 - Check keyboard focus on the composer, send button, and approval controls. Test zoom, split panes, and wide reading mode.
 
-See the [Desktop Plugin SDK](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/desktop-plugin-sdk.md) and the [Desktop and Webapp guide](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/desktop.md).
+See the [Desktop Plugin SDK](https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk) and the [Desktop and Webapp guide](https://hermesagent.com/docs/user-guide/desktop).
 
 ## License
 

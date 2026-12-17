@@ -32,6 +32,18 @@ async function register(code) {
   return entries[0].data
 }
 
+test('the Hermes package and the standalone download ship the same theme', async () => {
+  const manifest = parse(await read('plugin.yaml'))
+  const pkg = JSON.parse(await read('package.json'))
+  assert.equal(manifest.name, source.name)
+  assert.equal(manifest.version, pkg.version)
+  assert.equal(manifest.license, pkg.license)
+  for (const key of ['provides_tools', 'provides_hooks', 'provides_middleware', 'requires_env']) {
+    assert.deepEqual(manifest[key], [])
+  }
+  assert.equal(await read('desktop/plugin.js'), await read('dist/codex-workspace/plugin.js'))
+})
+
 test('the distributed ESM matches the sources and only registers a theme', async () => {
   const built = await read('dist/codex-workspace/plugin.js')
   assert.equal(built, compile(), 'Run npm run build after editing src/')

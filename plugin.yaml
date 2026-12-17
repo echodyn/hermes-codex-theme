@@ -1,0 +1,11 @@
+name: codex-workspace
+version: "1.0.1"
+description: "A Codex-inspired theme for Hermes Desktop and Webapp with system light and dark modes, a centered conversation and more space between tool calls."
+author: echodyn
+license: MIT
+homepage: https://github.com/echodyn/hermes-codex-theme
+requires_hermes: ">=1.0.0"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

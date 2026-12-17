@@ -7,15 +7,17 @@ const [yaml, css, template, logoCss] = await Promise.all(
 )
 
 async function writePlugin(folder, code) {
-  const dist = new URL(`../dist/${folder}/`, import.meta.url)
-  await mkdir(dist, { recursive: true })
-  await writeFile(new URL('plugin.js', dist), code)
-  console.log(`Built dist/${folder}/plugin.js`)
+  const target = new URL(`../${folder}/`, import.meta.url)
+  await mkdir(target, { recursive: true })
+  await writeFile(new URL('plugin.js', target), code)
+  console.log(`Built ${folder}/plugin.js`)
 }
 
-await writePlugin('codex-workspace', buildPlugin(yaml, css, template))
+const defaultPlugin = buildPlugin(yaml, css, template)
+await writePlugin('desktop', defaultPlugin)
+await writePlugin('dist/codex-workspace', defaultPlugin)
 for (const mark of ['01-planes', '02-bloom', '03-tide', '04-weave']) {
   const svg = await readFile(new URL(`../logos/${mark}.svg`, import.meta.url), 'utf8')
   const plugin = buildPlugin(yaml, css + '\n' + logoCss, template, svg)
-  await writePlugin('logos/' + mark.slice(0, 2), plugin)
+  await writePlugin('dist/logos/' + mark.slice(0, 2), plugin)
 }

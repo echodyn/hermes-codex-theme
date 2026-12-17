@@ -14,11 +14,19 @@
 
 ## 快速安装
 
-1. 下载[默认版 ZIP](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/codex-workspace.zip) 或下方任一标志版。解压后把整个 `codex-workspace` 文件夹放入 `~/.hermes/desktop-plugins/`。最终路径应为 `~/.hermes/desktop-plugins/codex-workspace/plugin.js`。也可以[单独下载 plugin.js](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/plugin.js) 放到这个位置。
-2. 在 Desktop 命令面板执行 `Reload desktop plugins`，或重新打开应用。在「设置 → 外观 → 高级 → 主题」选择 **Codex Workspace**，颜色模式选「自动」。
-3. 使用 `hermes webapp` 时，将插件安装在运行 Webapp 的主机上。刷新浏览器并在网页中选择一次主题。若设置了 `HERMES_HOME`，用该目录替换 `~/.hermes`。
+需要 Hermes Agent 1.0.0 或更高版本。以下两种方式任选一种。所有版本共用一个主题 ID，如果之前手动安装过，改用 Hermes 安装前请先把手动安装的文件夹移出 `desktop-plugins`。
 
-**更新**时替换原来的 `plugin.js` 并重新加载。**卸载**时先换回内置主题，再把 `codex-workspace` 文件夹移出 `desktop-plugins`。本插件通过 `THEMES_AREA` 注册主题，运行时不联网，不修改 Hermes 安装包。
+**通过 Hermes 安装** · 打开「Hermes Market → 插件」（部分界面显示为「技能与工具 → 插件」）。如果目录中已显示 **Codex Workspace**，选择作者为 **echodyn** 的条目。也可选择「从 Git 安装」，粘贴 `https://github.com/echodyn/hermes-codex-theme`，核对桌面插件信息后安装。这种方式安装的是保留原版侧栏标志的默认版。
+
+**手动安装** · 下载[默认版 ZIP](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/codex-workspace.zip) 或下方任一标志版。解压后把整个 `codex-workspace` 文件夹放入 `~/.hermes/desktop-plugins/`。最终路径应为 `~/.hermes/desktop-plugins/codex-workspace/plugin.js`。也可以[单独下载 plugin.js](https://github.com/echodyn/hermes-codex-theme/releases/latest/download/plugin.js) 放到这个位置。若设置了 `HERMES_HOME`，用该目录替换 `~/.hermes`。
+
+**启用主题** · 在 Desktop 命令面板执行 `Reload desktop plugins`，或重新打开应用。在「设置 → 外观 → 高级 → 主题」选择 **Codex Workspace**，颜色模式选「自动」。使用 `hermes webapp` 时，将插件安装在运行 Webapp 的主机上。刷新浏览器并在网页中选择一次主题。
+
+通过 Hermes 安装的版本可在「插件」页中管理。手动安装的版本，更新时替换 `plugin.js` 并重新加载。卸载时先换回内置主题，再通过 Hermes 移除插件，或将手动安装的文件夹移出 `desktop-plugins`。
+
+## 插件的运行行为
+
+插件运行时只通过 Desktop SDK 的 `THEMES_AREA` 注册主题。选择主题后，限定作用范围的 `customCSS` 会调整对话、执行步骤、代码和输入框的样式。插件不会自行切换主题或改写偏好设置。它没有 Python 后端、智能体工具或钩子，不联网、不收集遥测数据、不读写文件或凭据，也不执行命令、启动后台进程或自行更新。
 
 ## 对话与执行记录
 
@@ -73,7 +81,7 @@ npm test
 | [src/plugin.js](src/plugin.js) | Hermes SDK 注册模板。构建时内联配色和 CSS，生成单个 ESM 文件。 |
 | [src/logo.css](src/logo.css) 和 [logos](logos/README.zh-CN.md) | 仅供四款可选版本使用。构建时将各自的 SVG 内嵌为 CSS 遮罩，颜色跟随主题。无需额外复制图片。 |
 
-每次修改后重新构建、测试并复制生成的文件。YAML 只用于构建。Hermes 1.0.0 的[普通皮肤转换器](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/skin.ts)会将同一套颜色填入两个模式，本项目通过 [DesktopTheme](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/types.ts) 提供两套独立配色。
+构建时会把同一份默认版插件写入供 Hermes 安装的 [desktop/plugin.js](desktop/plugin.js) 和供手动安装的 [dist/codex-workspace/plugin.js](dist/codex-workspace/plugin.js)。[plugin.yaml](plugin.yaml) 是插件清单，`src/theme.yaml` 中的色板只用于构建。Hermes 1.0.0 的[普通皮肤转换器](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/skin.ts)会将同一套颜色填入两个模式，本项目通过 [DesktopTheme](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/src/themes/types.ts) 提供两套独立配色。
 
 CSS 的每条选择器从 `:root` 开始。构建时自动加上 `[data-hermes-theme="codex-workspace"]`，深色规则使用 `:root.dark`。优先修改 Hermes 现有变量，保留用户自选字体、文字缩放和宽屏阅读设置。构建工具会补齐派生颜色，检查明暗方向、正文和常用前景色组合的 4.5:1 对比度，并拒绝全局选择器、外部资源引用和无效 CSS 结构。
 
@@ -87,7 +95,7 @@ Hermes 升级后，优先复查依赖 `data-slot` 和 `portal-` 类名的局部�
 - 对照预览检查中文、行内代码、长标识符、代码块横向滚动、工具展开和增删行。窄屏下正文应换行，输入框和发送按钮应可用。
 - 使用键盘检查输入框、发送和审批控件的焦点。检查缩放、分栏以及宽屏阅读偏好是否仍然生效。
 
-参考 [Desktop Plugin SDK](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/desktop-plugin-sdk.md) 和 [Webapp 插件加载方式](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/desktop.md)。
+参考 [Desktop Plugin SDK](https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk) 和 [Webapp 插件加载方式](https://hermesagent.com/docs/user-guide/desktop)。
 
 ## 许可证
 
